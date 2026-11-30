@@ -1397,7 +1397,7 @@ export function getPalette(config, state) {
 
         // Otherwise treat an array value as a per-dataset palette list.
         // Examples:
-        // - [ONScolours.sequential.alternative[5], ONScolours.diverging.declineToGrowth[5]]
+        // - [ONScolours.sequential.standard[5], ONScolours.diverging.alternative[5]]
         // - ["YlGnBu", "RdBu"]
         // - [[...], [...]]
         return 'multiple';

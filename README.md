@@ -20,6 +20,18 @@ Each template exposes common options such as:
 - Titles, labels, and annotations
 - Explainer and legend settings
 
+### Colour palettes
+
+Use `ONScolours.sequential.standard[5]`, `ONScolours.diverging.standard[5]`,
+or `ONScolours.diverging.alternative[5]` for five-class palettes. A string such
+as `"ONScolours.sequential.standard"` selects the class count using
+`breaksNumber`. The standard diverging palette runs from red for lower/negative
+values through a light midpoint to blue for higher/positive values.
+
+Palette definitions in `lib/colours.js` are shared with Charts. Keep configs
+and examples in sync with library palette names to avoid configuration load
+errors.
+
 ### Calculated break rounding
 
 Set `breaksRoundTo` to a positive rounding interval for `"jenks"` or `"equal"`

@@ -59,7 +59,7 @@ config = {
 	mapHeight: "550px",
 	// Colour scale
 	paletteMode: "single",
-	colourPalette: ONScolours.sequential.alternative[5], // can be preset d3.scheme palette name or custom array
+	colourPalette: ONScolours.sequential.standard[5], // can be preset d3.scheme palette name or custom array
 	colourUnavailable: ONScolours.noData,
 	breaks: "jenks", // "equal", "jenks", or a custom array of breaks
 	breaksNumber: 5,

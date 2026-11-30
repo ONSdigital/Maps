@@ -74,8 +74,8 @@ config = {
 	mapHeight: "550px",
 
 	colourPalette: [
-		ONScolours.sequential.alternative[5],
-		ONScolours.diverging.negativeToPositive[5]
+		ONScolours.sequential.standard[5],
+		ONScolours.diverging.standard[5]
 	],
 	colourUnavailable: ONScolours.noData,
 	breaks: ["jenks", "jenks"],

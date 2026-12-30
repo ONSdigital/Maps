@@ -51,14 +51,19 @@ export function setupInfoOverlay(state, config) {
         tooltip.hidden = true;
         if (state.selectedAreaCode) {
             if (code === state.selectedAreaCode) return;
-            tooltip.querySelector('strong').textContent = areaName;
+            const name = document.createElement('strong');
+            name.textContent = areaName;
             const hasValue = value !== null && value !== undefined && value !== '' && Number.isFinite(+value);
-            const label = hasValue
-                ? (getConfigValue('valuePrefix', state) || '')
+            if (hasValue) {
+                const label = (getConfigValue('valuePrefix', state) || '')
                     + d3.format(getConfigValue('valueFormat', state) || ',.0f')(value)
-                    + (getConfigValue('valueSuffix', state) || '')
-                : (getConfigValue('unavailableSuffix', state) || 'Unavailable');
-            tooltip.querySelector('span').textContent = ` ${label}`;
+                    + (getConfigValue('valueSuffix', state) || '');
+                tooltip.replaceChildren(name, document.createTextNode(` ${label}`));
+            } else {
+                const prefix = getConfigValue('unavailablePrefix', state) || '';
+                const suffix = getConfigValue('unavailableSuffix', state) ?? (prefix ? '' : 'Unavailable');
+                tooltip.replaceChildren(document.createTextNode(`${prefix} `), name, document.createTextNode(` ${suffix}`));
+            }
             tooltip.hidden = false;
             positionNearPointer(tooltip, event);
         } else {

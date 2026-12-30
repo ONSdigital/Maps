@@ -28,11 +28,16 @@
   <div aria-hidden="true" id="legend"></div>
 
   <div id="mapwrapper">
-    <div id="graphic" aria-hidden="true">
-      <!-- <img src="fallback.png" alt="[Chart]" /> -->
+    <div id="mapstage">
+      <div id="graphic" aria-hidden="true">
+        <!-- <img src="fallback.png" alt="[Chart]" /> -->
+      </div>
+      <div id="map-info-overlay" class="map-info-overlay" hidden>
+        <button id="map-info-close" class="map-info-close" type="button" aria-label="Close area information" hidden>&times;</button>
+        <div id="keyinfo"></div>
+      </div>
     </div>
     <div id="keycontainer">
-      <div id="keyinfo"></div>
       <div id="keyscale"></div>
     </div>
   </div>

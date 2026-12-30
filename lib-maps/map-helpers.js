@@ -1290,6 +1290,7 @@ export function updateKeyInfo(value, areaName, state) {
             explainerLine1.html('');
             explainerLine2.text('');
         }
+        if (state && typeof state.onKeyInfoUpdated === 'function') state.onKeyInfoUpdated(value, areaName);
         return;
     }
     // Format value with prefix/suffix for value display (supports arrays per dataset)
@@ -1311,6 +1312,7 @@ export function updateKeyInfo(value, areaName, state) {
     explainerHtml += explainerSuffix;
     explainerLine1.html(explainerHtml);
     explainerLine2.text('');
+    if (state && typeof state.onKeyInfoUpdated === 'function') state.onKeyInfoUpdated(value, areaName);
 }
 
 function resolveBaseConfigValue(key, state) {
@@ -1341,7 +1343,7 @@ function resolveBaseConfigValue(key, state) {
     return val[0];
 }
 
-function getConfigValue(key, state) {
+export function getConfigValue(key, state) {
     const changeKey = (state && state.displayValueMode === 'change') ? CHANGE_DISPLAY_KEY_MAP[key] : null;
     if (changeKey) {
         const changeValue = resolveBaseConfigValue(changeKey, state);
@@ -1971,29 +1973,17 @@ export function setupMap(config, data, rateById, areaById, areas, colour, state)
             const areaName = getAreaName(code, properties, currentAreaById, config);
             const value = rateById[properties[config.geoIdField]];
 
-            // Always show hover info if hovering, but if an area is selected, show faded indicator for it
-            if (typeof value !== 'undefined' && value !== null && !isNaN(value)) {
-                window.moveKeyIndicator(value);
-                if (state.selectedAreaCode && state.selectedAreaCode !== code) {
-                    const selectedVal = currentRateById[state.selectedAreaCode];
-                    window.moveKeyIndicatorSelected(selectedVal);
-                } else {
-                    window.moveKeyIndicatorSelected(undefined);
-                }
-                updateKeyInfo(value, areaName, state);
-            } else {
-                // Value is missing, show unavailable message
-                window.moveKeyIndicator(undefined);
-                if (state.selectedAreaCode && state.selectedAreaCode !== code) {
-                    const selectedVal = currentRateById[state.selectedAreaCode];
-                    window.moveKeyIndicatorSelected(selectedVal);
-                } else {
-                    window.moveKeyIndicatorSelected(undefined);
-                }
-                updateKeyInfo(undefined, areaName, state);
+            const hoverValue = value !== undefined && value !== null && !isNaN(value) ? value : undefined;
+            const showSelected = state.selectedAreaCode && (state.selectedAreaCode !== code || config.legendStyle === 'ranges');
+            window.moveKeyIndicator(hoverValue);
+            window.moveKeyIndicatorSelected(showSelected ? currentRateById[state.selectedAreaCode] : undefined);
+            if (!state.infoOverlay || !state.selectedAreaCode) updateKeyInfo(hoverValue, areaName, state);
+            if (typeof state.onAreaHovered === 'function') {
+                state.onAreaHovered({ code, areaName, value, event: e });
             }
         });
         state.map.on('mouseleave', 'area', () => {
+            if (typeof state.onAreaHoverLeave === 'function') state.onAreaHoverLeave();
             state.map.getCanvas().style.cursor = '';
             if (state.hoveredAreaCode) {
                 state.map.setFeatureState({

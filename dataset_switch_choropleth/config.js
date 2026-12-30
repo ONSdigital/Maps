@@ -29,7 +29,7 @@ Multi-dataset behaviour:
 	- A flat array of colour strings is treated as a single palette
 	- An array of palette entries (palette names or arrays) is treated as per-dataset palettes
 
-- When switching datasets, the map, legend, info area, and explainer/unavailable text
+- When switching datasets, the map, legend, and overlay's explainer/unavailable text
   will update to reflect the selected dataset's config values.
 */
 
@@ -55,11 +55,14 @@ config = {
 	valueFormat: ",.0f", // d3 format for values
 	valuePrefix: ["£",""],
 	valueSuffix: "",
+	legendStyle: "keyscale", // "keyscale" (default) or "ranges"
+	legendLayout: "horizontal", // "vertical" beside the map or "horizontal" below it
+	mobileLegendLayout: "horizontal", // below 600px: "horizontal" below the map or "vertical" beside it
 	legendFormat: ",.0f",
 	legendPrefix: "£",
 	legendSuffix: "",
 	explainerAlignment: "right", // left or right
-	explainerPlaceholder: ["Mean monthly private rent price","Random value"], // if multiple datasets, provide array with one entry per dataset
+	explainerPlaceholder: ["Mean monthly private rent price","Random value"], // hidden while no area is selected or hovered
 	explainerPlaceholderTextSize: ["0.9em", "0.9em"], // font-size for placeholder text per dataset
 	explainerPrefix: ["Mean monthly private rent price in</br>", "The made up value in "], //can include HTML
 	explainerSuffix: ["", " is"],

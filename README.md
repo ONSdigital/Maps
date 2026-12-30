@@ -44,6 +44,39 @@ percentage point.
 
 ### Legends and timelines
 
+Set `legendStyle: "ranges"` to show a list of colour swatches and their
+corresponding ranges instead of the default `"keyscale"`. Range labels use
+`legendFormat`, `legendPrefix`, and `legendSuffix`. The lower bound is
+inclusive; the upper bound is exclusive except for the final range, which
+includes its upper bound. Hover or focus a range to highlight matching areas.
+Hovering an area on the map bolds its range label without shifting the legend.
+If an area is selected, only its range is bold, even when hovering other areas.
+
+Set `legendLayout: "vertical"` to show an upright keyscale or stacked range
+swatches beside the map. The sidebar fits the legend's content, leaving the
+remaining width for the map.
+Use `"horizontal"` for a keyscale or side-by-side range swatches below the map.
+Horizontal range swatches wrap when space is limited. If `legendLayout` is
+omitted, keyscales are horizontal and range legends are vertical.
+Vertical keyscales match the rendered map height.
+
+Below 600px of map-wrapper width, `mobileLegendLayout` overrides `legendLayout`.
+Its default, `"horizontal"`, draws a horizontal legend below the map. Set it
+to `"vertical"` to keep the upright keyscale or stacked swatches beside the map,
+even on narrow screens. Vertical legends never appear below the map.
+
+In the time-series and time-change templates, use `"ranges"` for vertical
+layouts. A vertical keyscale constrains the timeline to the width of the
+colour bar.
+
+The simple and dataset-switch choropleths show area values in a compact map
+overlay: hovering previews an area, while selecting one pins the information
+until the close button or search clear button is used. The existing
+`valueFormat`, `valuePrefix`, `valueSuffix`, `explainerPrefix`,
+`explainerSuffix`, and unavailable-text settings control its content.
+While an area is selected, hovering a different area shows a small tooltip
+with its name and formatted value without changing the pinned information.
+
 Keyscale labels are measured using their rendered text widths. Crowded labels
 use additional rows above and below the colour bar, with leader lines and
 automatically expanded legend spacing.

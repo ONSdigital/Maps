@@ -23,6 +23,71 @@
   position: relative;
 }
 
+#mapstage {
+  position: relative;
+  min-width: 0;
+}
+
+.map-info-overlay {
+  position: absolute;
+  z-index: 1000;
+  left: 12px;
+  bottom: 12px;
+  max-width: min(300px, calc(100% - 24px));
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--ons-color-white, #fff);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.map-info-overlay[hidden],
+.map-info-close[hidden] {
+  display: none;
+}
+
+.map-info-overlay.is-hover {
+  pointer-events: none;
+}
+
+.map-info-tooltip {
+  z-index: 1001;
+  padding: 6px 8px;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.map-info-overlay.is-pinned {
+  padding-right: 48px;
+}
+
+.map-info-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background: var(--ons-color-white, #fff);
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.map-info-close:focus-visible {
+  outline: 3px solid var(--ons-color-focus, #ffdd00);
+  outline-offset: 2px;
+}
+
+.map-info-overlay .keyinfo {
+  min-height: 0;
+  gap: 12px;
+  margin: 0 !important;
+}
+
 
 #keycontainer {
   margin: 8px 0 0 0;
@@ -31,6 +96,44 @@
   border-width: 1px;
   border-color: var(--ons-color-grey-15);
   /* border-style: solid; */
+}
+
+#mapwrapper.map-with-vertical-legend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(45%);
+  column-gap: 16px;
+  align-items: start;
+}
+
+.map-with-vertical-legend > :not(#graphic, #mapstage, #keycontainer) {
+  grid-column: 1 / -1;
+}
+
+.map-with-vertical-legend #keycontainer {
+  min-width: 0;
+  margin: 0;
+}
+
+.map-with-vertical-legend #keycontainer .keyinfo {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.map-with-vertical-legend #keycontainer #keyinfo-explainer {
+  flex-basis: 100%;
+}
+
+.map-with-vertical-legend .legend-ranges {
+  overflow-wrap: anywhere;
+}
+
+.keyscale-svg--vertical {
+  max-width: none;
+}
+
+.map-with-vertical-legend #keyscale {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .maplibregl-cooperative-gesture-screen {
@@ -92,6 +195,65 @@
   stroke: var(--ons-color-grey-100, #414042);
   stroke-width: 1.5px;
 }
+
+.legend-ranges--horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  overflow-wrap: anywhere;
+}
+
+.legend-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font-size: 13px;
+  color: var(--ons-color-grey-100, #414042);
+}
+
+.legend-range:focus-visible {
+  outline: 3px solid var(--ons-color-focus, #ffdd00);
+}
+
+.legend-range.is-dimmed {
+  opacity: 0.35;
+}
+
+.legend-range-swatch {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+}
+
+/* Both weights occupy the same grid cell so switching visibility cannot resize the legend. */
+.legend-range-label {
+  display: grid;
+}
+
+.legend-range-label > span {
+  grid-area: 1 / 1;
+}
+
+.legend-range-label-bold {
+  font-weight: 700;
+  visibility: hidden;
+}
+
+.legend-range:is(.is-current, .is-selected) .legend-range-label-regular {
+  visibility: hidden;
+}
+
+.legend-range:is(.is-current, .is-selected) .legend-range-label-bold {
+  visibility: visible;
+}
+
+.legend-range.is-current .legend-range-swatch,
+.legend-range.is-selected .legend-range-swatch {
+  outline: 2px solid var(--ons-color-grey-100, #414042);
+  outline-offset: -2px;
+}
+
 .dataLabels {
   font-weight: 600;
   font-size: 14px;

@@ -15,11 +15,14 @@ config = {
 	valueFormat: ",.0f", // d3 format for values
 	valuePrefix: "",
 	valueSuffix: "",
+	legendStyle: "keyscale", // "keyscale" (default) or "ranges" for colour swatches and ranges
+	legendLayout: "horizontal", // "vertical" beside the map or "horizontal" below it
+	mobileLegendLayout: "horizontal", // below 600px: "horizontal" below the map or "vertical" beside it
 	legendFormat: ",.0f",
 	legendPrefix: " ",
 	legendSuffix: "",
 	explainerAlignment: "left", // left or right, defaults to left
-	explainerPlaceholder: "EPC energy efficiency score",
+	explainerPlaceholder: "EPC energy efficiency score", // hidden while no area is selected or hovered
 	explainerPlaceholderTextSize: "14px", // font-size for placeholder text (e.g., "0.9em", "14px", or a number for px)
 	explainerPrefix: "average EPC energy efficiency score in ",
 	explainerSuffix: "",

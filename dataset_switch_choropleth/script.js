@@ -1,6 +1,7 @@
 import { initialise, addSource } from "../lib/helpers.js";
 import { drawKeyScale } from "../lib-maps/legend.js";
 import { convertTopoJSONtoGeojson, detectGeographySource, setupSearch, buildValueAndAreaLookups, getPalette, getElementHeightById, setupMap, getBreaks, updateKeyInfo, setupDatasetSwitch, redrawMapFill, resolveAutoMapBounds } from "../lib-maps/map-helpers.js";
+import { setupInfoOverlay } from "../lib-maps/info-overlay.js";
 
 const state = {
 	map: null,
@@ -52,6 +53,7 @@ function createMap() {
 	}
 	if (state.data && state.rateById && state.areaById) {
 		setupMap(config, state.data, state.rateById, state.areaById, state.areas, state.colour, state);
+		setupInfoOverlay(state, config);
 	}
 
 	updateKeyInfo(undefined, undefined, state);
@@ -131,3 +133,5 @@ window.addEventListener('load', () => {
 		setTimeout(renderCallback, 250);
 	}
 });
+
+window.addEventListener('resize', onResize);

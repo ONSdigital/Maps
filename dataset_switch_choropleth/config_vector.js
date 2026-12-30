@@ -15,6 +15,9 @@ config = {
 	valueFormat: ",.0f", // d3 format for values
 	valuePrefix: "",
 	valueSuffix: "",
+	legendStyle: "keyscale", // "keyscale" (default) or "ranges"
+	legendLayout: "horizontal", // "vertical" beside the map or "horizontal" below it
+	mobileLegendLayout: "horizontal", // below 600px: "horizontal" below the map or "vertical" beside it
 	legendFormat: ",.0f",
 	legendPrefix: " ",
 	legendSuffix: "",

@@ -115,6 +115,9 @@ config = {
 	changeFormat: [null, ",.1f"],
 	changePrefix: [null, ""],
 	changeSuffix: [null, "%"],
+	legendStyle: "keyscale", // "keyscale" (default) or "ranges"; use "ranges" for vertical layouts to keep the timeline full-width
+	legendLayout: "horizontal", // "vertical" beside the map or "horizontal" below it
+	mobileLegendLayout: "horizontal", // below 600px: "horizontal" below the map or "vertical" beside it
 	legendFormat: [",.0f", ",.0f"],
 	legendPrefix: ["", ""],
 	legendSuffix: ["", "%"],
